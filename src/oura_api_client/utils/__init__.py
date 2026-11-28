@@ -2,6 +2,7 @@
 
 from .query_params import build_query_params, convert_date_to_string
 from .retry import RetryConfig, retry_with_backoff, should_retry, exponential_backoff
+from .pagination import stream_paginated_data
 
 __all__ = [
     "build_query_params",
@@ -10,4 +11,5 @@ __all__ = [
     "retry_with_backoff",
     "should_retry",
     "exponential_backoff",
+    "stream_paginated_data"
 ]
