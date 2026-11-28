@@ -73,9 +73,9 @@ def _parse_schemas(spec):
     components_schemas_data = {}
 
     if (
-        "components" in spec
-        and "schemas" in spec["components"]
-        and isinstance(spec["components"]["schemas"], dict)
+        "components" in spec and
+        "schemas" in spec["components"] and
+        isinstance(spec["components"]["schemas"], dict)
     ):
         for schema_name, schema_details in spec["components"]["schemas"].items():
             components_schemas_data[schema_name] = schema_details
