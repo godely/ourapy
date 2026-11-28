@@ -2843,8 +2843,8 @@ class TestHTTPMethods(unittest.TestCase):
         mock_post.return_value = mock_response
 
         result = self.client._make_request(
-            "/test", 
-            method="POST", 
+            "/test",
+            method="POST",
             json_data={"test": "data"}
         )
         
@@ -2899,8 +2899,8 @@ class TestHTTPMethods(unittest.TestCase):
 
         custom_headers = {"X-Custom": "value"}
         result = self.client._make_request(
-            "/test", 
-            method="PATCH", 
+            "/test",
+            method="PATCH",
             json_data={"field": "value"},
             headers=custom_headers
         )

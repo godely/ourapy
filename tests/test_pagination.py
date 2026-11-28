@@ -1,7 +1,7 @@
 """Tests for pagination helpers functionality."""
 
 import unittest
-from unittest.mock import Mock, MagicMock
+from unittest.mock import Mock
 from datetime import date
 
 from oura_api_client.utils.pagination import stream_paginated_data
@@ -9,10 +9,10 @@ from oura_api_client.api.daily_sleep import DailySleep
 from oura_api_client.api.daily_activity import DailyActivity
 from oura_api_client.api.heartrate import HeartRateEndpoints
 from oura_api_client.api.session import Session
-from oura_api_client.models.daily_sleep import DailySleepResponse, DailySleepModel, SleepContributors
-from oura_api_client.models.daily_activity import DailyActivityResponse, DailyActivityModel, ActivityContributors
-from oura_api_client.models.heartrate import HeartRateResponse, HeartRateSample
-from oura_api_client.models.session import SessionResponse, SessionModel
+from oura_api_client.models.daily_sleep import DailySleepModel, SleepContributors
+from oura_api_client.models.daily_activity import DailyActivityModel, ActivityContributors
+from oura_api_client.models.heartrate import HeartRateSample
+from oura_api_client.models.session import SessionModel
 
 
 class MockResponse:
@@ -108,15 +108,15 @@ class TestEndpointStreamMethods(unittest.TestCase):
         # Mock the get_daily_sleep_documents method
         mock_data = [
             DailySleepModel(
-                id="1", 
-                contributors=SleepContributors(), 
-                day=date.today(), 
+                id="1",
+                contributors=SleepContributors(),
+                day=date.today(),
                 timestamp="2024-01-01T00:00:00"
             ),
             DailySleepModel(
-                id="2", 
-                contributors=SleepContributors(), 
-                day=date.today(), 
+                id="2",
+                contributors=SleepContributors(),
+                day=date.today(),
                 timestamp="2024-01-02T00:00:00"
             )
         ]
@@ -145,14 +145,14 @@ class TestEndpointStreamMethods(unittest.TestCase):
         # Mock data
         mock_data = [
             DailyActivityModel(
-                id="1", 
-                day=date.today(), 
+                id="1",
+                day=date.today(),
                 timestamp="2024-01-01T00:00:00",
                 contributors=ActivityContributors()
             ),
             DailyActivityModel(
-                id="2", 
-                day=date.today(), 
+                id="2",
+                day=date.today(),
                 timestamp="2024-01-02T00:00:00",
                 contributors=ActivityContributors()
             )
@@ -194,16 +194,16 @@ class TestEndpointStreamMethods(unittest.TestCase):
         # Mock data with required fields
         mock_data = [
             SessionModel(
-                id="1", 
-                day=date.today(), 
+                id="1",
+                day=date.today(),
                 timestamp="2024-01-01T00:00:00",
                 start_datetime="2024-01-01T10:00:00",
                 end_datetime="2024-01-01T11:00:00",
                 type="workout"
             ),
             SessionModel(
-                id="2", 
-                day=date.today(), 
+                id="2",
+                day=date.today(),
                 timestamp="2024-01-02T00:00:00",
                 start_datetime="2024-01-02T10:00:00",
                 end_datetime="2024-01-02T11:00:00",
@@ -229,15 +229,15 @@ class TestEndpointStreamMethods(unittest.TestCase):
         
         # Mock multiple pages
         page1_data = [DailySleepModel(
-            id="1", 
-            contributors=SleepContributors(), 
-            day=date.today(), 
+            id="1",
+            contributors=SleepContributors(),
+            day=date.today(),
             timestamp="2024-01-01T00:00:00"
         )]
         page2_data = [DailySleepModel(
-            id="2", 
-            contributors=SleepContributors(), 
-            day=date.today(), 
+            id="2",
+            contributors=SleepContributors(),
+            day=date.today(),
             timestamp="2024-01-02T00:00:00"
         )]
         

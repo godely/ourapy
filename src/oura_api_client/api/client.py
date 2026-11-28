@@ -33,8 +33,8 @@ class OuraClient:
     BASE_URL = "https://api.ouraring.com/v2"
 
     def __init__(
-        self, 
-        access_token: str, 
+        self,
+        access_token: str,
         retry_config: Optional[RetryConfig] = None,
         client_id: Optional[str] = None,
         client_secret: Optional[str] = None
@@ -118,7 +118,7 @@ class OuraClient:
         else:
             return self._make_single_request(url, method, params, timeout, endpoint, json_data, headers)
 
-    def _make_single_request(
+    def _make_single_request(  # noqa: C901
         self,
         url: str,
         method: str,
