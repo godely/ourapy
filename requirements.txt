@@ -1,2 +1,2 @@
 requests==2.34.2
-pydantic==2.11.7
+pydantic==2.14.4
